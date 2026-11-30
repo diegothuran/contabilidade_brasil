@@ -31,3 +31,7 @@ Publicar esta decisão é uma mudança de interface. A API não muda.
 A renovação visual aplica a decisão de casca única também às páginas live e ao portal: tokens Rastro, Inter/Newsreader, tabelas legíveis, estados textuais e foco consistente substituem a cascata bege/verde legada nos controles genéricos. O portal continua sendo uma superfície própria, sem menu do escritório, seletor de empresa/competência, razão ou aprovação.
 
 O motion produtivo limita-se a 150ms em navegação/controles, 160ms na sidebar móvel, painel e toast, sempre com `prefers-reduced-motion`; o scroll do razão usa `auto` nessa preferência. Não há count-up, interpolação de dinheiro/D/C/hash ou confirmação por animação. Não houve alteração de rota, estado material, papel, API, autorização, RLS, ledger ou impressão.
+
+## Aditivo de acessibilidade v0.13.1 — 30 de novembro de 2026
+
+A casca ganha o link "Pular para o conteúdo", que leva o foco ao conteúdo da página sem passar pelo menu. Hoje usa títulos de seção, datas dd/mm/aaaa e nomes acessíveis que dizem qual pendência ou rotina cada botão abre. A revisão seguiu as Web Interface Guidelines da Vercel, com a SPEC prevalecendo onde elas discordam ([DESIGN.md](../../design/rastro/DESIGN.md)). Não houve alteração de rota, estado material, papel, API, autorização, RLS, ledger ou impressão.

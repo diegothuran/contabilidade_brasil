@@ -290,6 +290,7 @@ export function RastroShell() {
 
   return (
     <div className="rastro">
+    <a className="skip-link" href="#conteudo" onClick={(event) => { event.preventDefault(); document.getElementById("conteudo")?.focus(); }}>Pular para o conteúdo</a>
     <div className="app-frame">
       <aside ref={sidebarRef} className={`sidebar ${sidebarOpen ? "sidebar--open" : ""}`} aria-label="Navegação principal" onKeyDown={trapSidebarFocus}>
         <div className="brand-lockup">
@@ -427,7 +428,7 @@ export function RastroShell() {
         </section> : <LiveContextBar />}
 
         {/* A chave remonta as rotas ao trocar de empresa: nenhum id da empresa anterior fica no estado. */}
-        <div className="page-container" key={session.entityId}>
+        <div className="page-container" id="conteudo" tabIndex={-1} key={session.entityId}>
           <Routes>
             <Route path="/app/rastro" element={<OfficeHome />} />
             <Route path="/app/rastro/fechamentos" element={<Routine><PeriodsPage /></Routine>} />

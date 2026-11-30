@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { api } from "../api";
+import { formatDate } from "../format";
 import { STATUS_LABEL, can, useSession } from "../session";
 
 type QueueItem = {
@@ -104,13 +105,13 @@ export function OfficeHome() {
       </section>
       <section className="panel panel--flush">
         <div className="table-toolbar">
-          <span className="eyebrow">Pendências que bloqueiam</span>
-          <span className="table-count">{queue.isLoading ? "Carregando" : `${queue.data?.items.length ?? 0} nesta lista`}</span>
+          <h2 className="eyebrow">Pendências que bloqueiam</h2>
+          <span className="table-count" aria-live="polite">{queue.isLoading ? "Carregando…" : `${queue.data?.items.length ?? 0} nesta lista`}</span>
         </div>
         <div className="table-scroll">
           <table className="data-table">
             <thead>
-              <tr><th>Empresa</th><th>Pedido</th><th>Competência</th><th>Prazo</th><th>Estado</th><th></th></tr>
+              <tr><th>Empresa</th><th>Pedido</th><th>Competência</th><th>Prazo</th><th>Estado</th><th><span className="sr-only">Ação</span></th></tr>
             </thead>
             <tbody>
               {queue.isError ? (
@@ -124,9 +125,9 @@ export function OfficeHome() {
                   <td>{item.legal_entity_name}</td>
                   <td>{item.title}</td>
                   <td>{item.period}</td>
-                  <td>{item.due_on.split("-").reverse().join("/")}</td>
+                  <td>{formatDate(item.due_on)}</td>
                   <td>{REQUEST_STATUS[item.status] ?? item.status}{item.blocks_close ? " · bloqueia o fechamento" : ""}</td>
-                  <td><button type="button" onClick={() => openRequest(item)}>Abrir pendência</button></td>
+                  <td><button type="button" aria-label={`Abrir pendência: ${item.title}, ${item.legal_entity_name}`} onClick={() => openRequest(item)}>Abrir pendência</button></td>
                 </tr>
               ))}
             </tbody>
@@ -135,8 +136,8 @@ export function OfficeHome() {
       </section>
       <section className="panel panel--flush">
         <div className="table-toolbar">
-          <span className="eyebrow">Lançamentos recentes</span>
-          <span className="table-count">{journals.isLoading ? "Carregando" : `${items.length} nesta lista`}</span>
+          <h2 className="eyebrow">Lançamentos recentes</h2>
+          <span className="table-count" aria-live="polite">{journals.isLoading ? "Carregando…" : `${items.length} nesta lista`}</span>
         </div>
         <div className="table-scroll">
           <table className="data-table">
@@ -152,7 +153,7 @@ export function OfficeHome() {
                 <tr><td colSpan={3}>Nenhum lançamento nesta empresa.</td></tr>
               ) : items.map((journal) => (
                 <tr key={journal.journal_id}>
-                  <td>{journal.entry_date}</td>
+                  <td>{formatDate(journal.entry_date)}</td>
                   <td><Link to={`/app/journals/${journal.journal_id}`}>{journal.description}</Link></td>
                   <td>{STATUS_LABEL[journal.status] ?? journal.status}</td>
                 </tr>
@@ -190,7 +191,7 @@ export function RoutinesPage() {
             <div className="evidence-card__content">
               <h2>{title}</h2>
               <p>{detail}</p>
-              <Link className="inline-action" to={to}>Abrir →</Link>
+              <Link className="inline-action" to={to} aria-label={`Abrir ${title}`}>Abrir <span aria-hidden="true">→</span></Link>
             </div>
           </article>
         ))}
@@ -199,7 +200,7 @@ export function RoutinesPage() {
             <div className="evidence-card__content">
               <h2>Nova empresa</h2>
               <p>Cadastro fictício, com matriz, plano mínimo e doze períodos.</p>
-              <Link className="inline-action" to="/app/companies/new">Cadastrar →</Link>
+              <Link className="inline-action" to="/app/companies/new" aria-label="Cadastrar nova empresa">Cadastrar <span aria-hidden="true">→</span></Link>
             </div>
           </article>
         ) : null}

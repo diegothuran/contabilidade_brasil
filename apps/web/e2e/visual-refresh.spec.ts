@@ -135,6 +135,13 @@ test.describe("renovação visual Rastro v0.7.0", () => {
     await expect(page.locator(".rastro")).toHaveCSS("background-color", "rgb(245, 248, 251)");
     await expect(page.locator("button").first()).toHaveCSS("font-family", /Inter|system-ui/);
     await expect(page.getByRole("cell", { name: "Carregando pendências…" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 2, name: "Pendências que bloqueiam" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Lançamentos recentes" })).toBeVisible();
+    await expect(page.getByRole("cell", { name: "05/02/2026" })).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Pular para o conteúdo" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#conteudo")).toBeFocused();
     await expect(page.locator(".sidebar-close")).toBeHidden();
     const lastSidebarControl = page.locator(".sidebar").locator("button:visible, a:visible, input:visible, select:visible").last();
     await lastSidebarControl.focus();
