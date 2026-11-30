@@ -67,7 +67,7 @@ test("envia um OFX e o aprovador concilia o caso sugerido", async ({ page }) => 
   await login(page, "preparer");
   await chooseCompany(page, "Empresa Alfa");
   await page.locator(".sidebar").getByRole("link", { name: "Rotinas do razão" }).click();
-  await page.locator("article").filter({ has: page.getByRole("heading", { name: "Bancos" }) }).getByRole("link", { name: "Abrir →" }).click();
+  await page.locator("article").filter({ has: page.getByRole("heading", { name: "Bancos" }) }).getByRole("link", { name: "Abrir Bancos" }).click();
   if ((await page.getByRole("cell", { name: "Caixa e2e" }).count()) === 0) {
     await page.getByTestId("bank-ledger-account").selectOption({ label: "1.1.01 Caixa" });
     await page.getByTestId("bank-name").fill("Caixa e2e");

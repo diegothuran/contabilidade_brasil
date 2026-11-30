@@ -321,3 +321,7 @@ Os itens abaixo resumem a [pesquisa de 11/11/2026](references/pesquisa-perguntas
 A renovação visual foi aplicada sem mudar o ciclo de fechamento, os dados sintéticos, os papéis ou os contratos. Na rodada com contador, observar especificamente: leitura da fila e dos estados loading/erro/vazio; localização do cliente/CNPJ e competência; leitura de D/C, saldos e diferença sem animação; foco por teclado na sidebar móvel e no painel de evidências; e legibilidade do portal sem menu do escritório. O verde continua acompanhado de texto/critério, e recebido, protocolo e aceite continuam distintos.
 
 Este aditivo não cria rotina fiscal, relatório novo, endpoint, aprovação ou regra de negócio. API, RLS, segregação de funções, upload OIDC, impressão do balancete/razão e rastreabilidade permanecem os mesmos.
+
+## Aditivo de acessibilidade v0.13.1 — 30/11/2026
+
+Em Hoje, a data do lançamento recente passa a aparecer como dd/mm/aaaa, igual ao prazo da fila. Quem usa teclado pula o menu pelo link "Pular para o conteúdo", e quem usa leitor de tela ouve qual pedido e qual empresa cada "Abrir pendência" abre. Na rodada com contador, vale perguntar se a data do lançamento e o prazo do pedido ficam claros lado a lado. Nada muda no fechamento, nos papéis ou nos dados.
